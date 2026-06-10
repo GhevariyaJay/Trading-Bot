@@ -1,3 +1,3 @@
 This is For Educational purpose only.
 
-This is an Algo Trading for dedicated to CoinDCX.
+This is an Algo Trading Bot dedicated to CoinDCX.
