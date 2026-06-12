@@ -1,11 +1,11 @@
 import  DepthManager  from './DepthManager.js';
-import { cancelAll, createOrder } from './order.js';
+// import { cancelAll, createOrder } from '../src/order.js';
 
-const solInMarket = new DepthManager('B-XAI_INR'); //B-sol_usdt
+const solInMarket = new DepthManager('B-SOL_INR'); //B-sol_usdt
 
 const usdtInMarket = new DepthManager('B-USDT_INR');
 
-const solUsdtMarket = new DepthManager('B-XAI_USDT');
+const solUsdtMarket = new DepthManager('B-SOL_USDT');
 
 setInterval(async () => {
     const solDepth = await solInMarket.getRelevantDepth();
@@ -33,9 +33,9 @@ setInterval(async () => {
 async function main() {
     const highestBid = await solInMarket.getRelevantDepth();
     console.log(`Placing order for ${highestBid.highestBid + 0.01}`);
-    await createOrder("buy", "XAIINR", (parseFloat(highestBid.highestBid + 0.01).toFixed(3)), 1, Math.random().toString());
+   // await createOrder("buy", "SOLINR", (parseFloat(highestBid.highestBid + 0.01).toFixed(3)), 1, Math.random().toString());
     await new Promise((r) => setTimeout(r, 10000));
-    await cancelAll("XAIINR");
+  //  await cancelAll("SOLINR");
     await new Promise((r) => setTimeout(r, 1000));
     main();
 }

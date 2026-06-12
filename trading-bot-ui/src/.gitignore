@@ -1,0 +1,11 @@
+
+.env
+.vercel
+node_modules
+dist
+coverage
+*.log
+*.env
+
+
+
